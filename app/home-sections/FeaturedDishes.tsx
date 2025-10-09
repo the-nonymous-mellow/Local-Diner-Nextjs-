@@ -7,15 +7,10 @@ interface Dish {
   name: string;
   description: string;
   price: number;
+  image: string;
 }
 
 export default function FeaturedDishes({ dishes }: { dishes: Dish[] }) {
-  const images = [
-    "/images/featured/delicious-gourmet-cheeseburger-with-fresh-ingredients.jpg",
-    "/images/featured/high-angle-delicious-pizza-wooden-table.jpg",
-    "/images/featured/caesar-salad.jpg",
-  ];
-
   return (
     <section className="bg-gray-100 py-16 px-6">
       <div className="max-w-7xl mx-auto text-center mb-12">
@@ -26,25 +21,42 @@ export default function FeaturedDishes({ dishes }: { dishes: Dish[] }) {
       </div>
 
       <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-        {dishes.map((dish, index) => (
+        {dishes.map((dish) => (
           <div
             key={dish.id}
-            className="rounded-lg overflow-hidden shadow-lg bg-orange-50"
+            className="rounded-2xl overflow-hidden shadow-lg bg-orange-50 flex flex-col"
           >
-            <Image
-              src={images[index]}
-              alt={dish.name}
-              width={500}
-              height={224}
-              className="w-full h-56 object-cover"
-            />
-            <div className="p-4">
-              <h3 className="text-xl font-semibold mb-2">{dish.name}</h3>
-              <p className="text-gray-700 mb-2">{dish.description}</p>
-              <p className="text-orange-500 font-bold">R {dish.price}</p>
+            <div className="relative h-64">
+              <Image
+                src={dish.image}
+                alt={dish.name}
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            <div className="p-4 flex flex-col justify-between flex-grow">
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="text-lg font-semibold text-gray-800">
+                  {dish.name}
+                </h3>
+                <p className="text-orange-500 font-bold text-lg">
+                  R {dish.price}
+                </p>
+              </div>
+              <p className="text-gray-700 text-sm">{dish.description}</p>
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="text-center mt-10">
+        <a
+          href="/menu"
+          className="inline-block bg-orange-500 text-white font-semibold py-3 px-6 rounded-md hover:bg-orange-600 transition-colors"
+        >
+          View Full Menu
+        </a>
       </div>
     </section>
   );

@@ -6,7 +6,9 @@ import ContactSection from "@/app/home-sections/ContactSection";
 const prisma = new PrismaClient();
 
 export default async function Home() {
-  const dishes = await prisma.menuItem.findMany({ take: 3 });
+  const featuredDishes = await prisma.menuItem.findMany({
+    where: { category: "Featured" },
+  });
 
   return (
     <div className="min-h-screen">
@@ -34,7 +36,7 @@ export default async function Home() {
       </section>
 
       {/* Client-side animated sections */}
-      <FeaturedDishes dishes={dishes} />
+      <FeaturedDishes dishes={featuredDishes} />
       <AboutSection />
       <ContactSection />
     </div>
