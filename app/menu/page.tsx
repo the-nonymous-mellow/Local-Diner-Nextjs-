@@ -7,16 +7,32 @@ import FullDisplay from "@/app/menu/menu-sections/FullDisplay";
 const prisma = new PrismaClient();
 
 export default async function MenuPage() {
-  const featuredDishes = await prisma.menuItem.findMany({
-    where: { category: "Featured" },
-  });
+  const allItems = await prisma.menuItem.findMany({
+  where: {
+    NOT: { category: "Featured" },
+  },
+});
 
-  const allItems = await prisma.menuItem.findMany();
+const sanitizedItems = allItems.map((item: any) => ({
+  ...item,
+  image: item.image || "/images/placeholder.jpg",
+}));
+
+const featuredDishesRaw = await prisma.menuItem.findMany({
+  where: { category: "Featured" },
+});
+
+const featuredDishes = featuredDishesRaw.map((item: any) => ({
+  ...item,
+  image: item.image || "/images/placeholder.jpg",
+}));
+
+  
   return (
     <section>
       <Header />
-      <FeatureDisplay dishes={featuredDishes}  />
-      <FullDisplay items={allItems} />
+      <FeatureDisplay dishes={featuredDishes} />
+<FullDisplay items={sanitizedItems} />
     </section>
   );
 }

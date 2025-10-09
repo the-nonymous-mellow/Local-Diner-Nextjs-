@@ -9,7 +9,7 @@ interface MenuItem {
   description: string;
   price: number;
   category: string;
-  image: string;
+  image: string | null;
 }
 
 interface FullDisplayProps {
@@ -81,7 +81,7 @@ const FullDisplay = ({ items }: FullDisplayProps) => {
                   {/* Image */}
                   <div className="relative h-64">
                     <Image
-                      src={item.image}
+                      src={item.image || ""}
                       alt={item.name}
                       fill
                       className="object-cover"

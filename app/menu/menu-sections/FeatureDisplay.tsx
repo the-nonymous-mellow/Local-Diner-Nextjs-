@@ -8,7 +8,7 @@ interface Dish {
   name: string;
   description: string;
   price: number;
-  image: string;
+  image: string | null;
 }
 
 const FeatureDisplay = ({ dishes }: { dishes: Dish[] }) => {
@@ -27,7 +27,7 @@ const FeatureDisplay = ({ dishes }: { dishes: Dish[] }) => {
           >
             <div className="relative h-64">
               <Image
-                src={dish.image}
+                src={dish.image || ""}
                 alt={dish.name}
                 fill
                 className="object-cover"
