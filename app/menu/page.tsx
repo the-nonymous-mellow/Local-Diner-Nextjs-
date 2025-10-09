@@ -6,33 +6,39 @@ import FullDisplay from "@/app/menu/menu-sections/FullDisplay";
 
 const prisma = new PrismaClient();
 
+type MenuItemRaw = {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  image: string | null;
+};
+
 export default async function MenuPage() {
-  const allItems = await prisma.menuItem.findMany({
-  where: {
-    NOT: { category: "Featured" },
-  },
-});
+  const allItemsRaw = await prisma.menuItem.findMany({
+    where: { NOT: { category: "Featured" } },
+  });
 
-const sanitizedItems = allItems.map((item: any) => ({
+  const sanitizedItems: MenuItemRaw[] = allItemsRaw.map((item: MenuItemRaw) => ({
   ...item,
-  image: item.image || "/images/placeholder.jpg",
+  image: item.image ?? "/images/placeholder.jpg",
 }));
 
-const featuredDishesRaw = await prisma.menuItem.findMany({
-  where: { category: "Featured" },
-});
+  const featuredDishesRaw = await prisma.menuItem.findMany({
+    where: { category: "Featured" },
+  });
 
-const featuredDishes = featuredDishesRaw.map((item: any) => ({
-  ...item,
-  image: item.image || "/images/placeholder.jpg",
-}));
+  const featuredDishes: MenuItemRaw[] = featuredDishesRaw.map((item: MenuItemRaw) => ({
+    ...item,
+    image: item.image ?? "/images/placeholder.jpg",
+  }));
 
-  
   return (
     <section>
       <Header />
       <FeatureDisplay dishes={featuredDishes} />
-<FullDisplay items={sanitizedItems} />
+      <FullDisplay items={sanitizedItems} />
     </section>
   );
 }
