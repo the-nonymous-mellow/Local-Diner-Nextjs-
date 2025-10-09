@@ -5,10 +5,24 @@ import ContactSection from "@/app/home-sections/ContactSection";
 
 const prisma = new PrismaClient();
 
+type MenuItemRaw = {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  image: string | null;
+};
+
 export default async function Home() {
-  const featuredDishes = await prisma.menuItem.findMany({
+  const featuredDishesRaw = await prisma.menuItem.findMany({
     where: { category: "Featured" },
   });
+
+  const featuredDishes: MenuItemRaw[] = featuredDishesRaw.map((item: MenuItemRaw) => ({
+    ...item,
+    image: item.image ?? "/images/placeholder.jpg",
+  }));
 
   return (
     <div className="min-h-screen">
