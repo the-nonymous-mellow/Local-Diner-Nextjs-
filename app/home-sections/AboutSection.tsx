@@ -33,7 +33,7 @@ export default function AboutSection() {
         >
           For over 30 years, Local Diner has been serving the community with
           hearty, homestyle meals made from the freshest ingredients. What
-          started as a small family business has grown into the neighborhood's
+          started as a small family business has grown into the neighborhood&apos;s
           favorite gathering place, where friends become family and every meal
           is prepared with love.
         </motion.p>

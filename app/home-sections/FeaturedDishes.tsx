@@ -1,6 +1,15 @@
 "use client";
 
-export default function FeaturedDishes({ dishes }: { dishes: any[] }) {
+import Image from "next/image";
+
+interface Dish {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+}
+
+export default function FeaturedDishes({ dishes }: { dishes: Dish[] }) {
   const images = [
     "/images/featured/delicious-gourmet-cheeseburger-with-fresh-ingredients.jpg",
     "/images/featured/high-angle-delicious-pizza-wooden-table.jpg",
@@ -22,9 +31,11 @@ export default function FeaturedDishes({ dishes }: { dishes: any[] }) {
             key={dish.id}
             className="rounded-lg overflow-hidden shadow-lg bg-orange-50"
           >
-            <img
+            <Image
               src={images[index]}
               alt={dish.name}
+              width={500}
+              height={224}
               className="w-full h-56 object-cover"
             />
             <div className="p-4">
